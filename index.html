@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06182c">
+<title>BARAA MG</title>
+<style>
+:root{--cyan:#35d9ff;--glass:rgba(8,32,59,.68);--line:rgba(91,204,255,.55)}
+*{box-sizing:border-box} body{margin:0;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;background:#06182c}
+.wall{min-height:100vh;position:relative;overflow:hidden;background:
+linear-gradient(180deg,rgba(2,14,31,.22),rgba(2,14,31,.25) 42%,rgba(2,14,31,.72)),
+radial-gradient(ellipse at 50% 75%,#ff9a48 0,#8b4c61 22%,transparent 48%),
+linear-gradient(160deg,#102f50 0%,#17617a 48%,#071b32 75%,#020b18 100%)}
+.wall:before{content:"";position:absolute;inset:48% -10% -20%;background:linear-gradient(170deg,#18485b,#061b2b 55%,#020913);transform:rotate(-4deg);border-top:2px solid #ffb46a}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ffffff20}
+.clock{font-size:clamp(22px,4vw,38px);font-weight:700}.brand{text-align:center;font-size:clamp(22px,4vw,42px);font-weight:900;letter-spacing:2px;text-shadow:0 0 18px #35d9ff}.brand span{color:#ff404b}.status{font-size:14px;color:#bfeaff}
+main{position:relative;padding:22px;max-width:1200px;margin:auto}
+.greeting{display:flex;justify-content:space-between;align-items:end;margin:4px 0 18px}.greeting h1{margin:0;font-size:clamp(22px,3vw,32px)}.greeting p{margin:4px 0;color:#b9d8ea}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{min-height:155px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 0 22px #159bd333;padding:18px;color:white;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:.18s}
+.tile:active,.app:active{transform:scale(.97)}.emoji{font-size:42px}.tile strong{font-size:clamp(17px,2.5vw,24px)}.tile small{color:#c5e6f4}
+.apps-title{display:flex;justify-content:space-between;align-items:center;margin:28px 2px 12px}.apps-title h2{margin:0;font-size:21px}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px}
+.app{border:1px solid #ffffff25;border-radius:18px;background:rgba(5,22,42,.72);color:white;text-decoration:none;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;font-weight:800;background:linear-gradient(145deg,#eafaff,#8adfff);color:#06233c}
+.app span:last-child{font-size:13px}
+footer{position:relative;text-align:center;color:#a8c8da;padding:22px;font-size:12px}
+@media(max-width:650px){header{padding:14px}.status{display:none}main{padding:15px}.tiles{grid-template-columns:1fr}.tile{min-height:112px;flex-direction:row;align-items:center}.apps{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wall">
+<header><div class="clock" id="clock">--:--</div><div class="brand">BARAA <span>MG</span></div><div class="status">● اتصال الهاتف</div></header>
+<main>
+<div class="greeting"><div><h1>مرحبا بك في BARAA MG</h1><p>قيادتك، تطبيقاتك، وموسيقاك في مكان واحد</p></div><div class="status" id="date"></div></div>
+<section class="tiles">
+<a class="tile" href="https://www.google.com/maps" target="_blank"><span class="emoji">🧭</span><span><strong>الملاحة</strong><br><small>Maps & GPS</small></span></a>
+<a class="tile" href="https://music.youtube.com" target="_blank"><span class="emoji">🎵</span><span><strong>الموسيقى</strong><br><small>Music</small></span></a>
+<a class="tile" href="#apps"><span class="emoji">▦</span><span><strong>كل التطبيقات</strong><br><small>Mes applications</small></span></a>
+</section>
+<div class="apps-title" id="apps"><h2>تطبيقاتي</h2><span class="status">اختصارات سريعة</span></div>
+<section class="apps">
+<a class="app" href="https://www.youtube.com" target="_blank"><span class="icon">▶</span><span>YouTube</span></a>
+<a class="app" href="https://www.yacine-tv.app" target="_blank"><span class="icon" style="background:#d92332;color:white">Y</span><span>Yacine TV</span></a>
+<a class="app" href="https://www.google.com/chrome/" target="_blank"><span class="icon">🌐</span><span>Chrome</span></a>
+<a class="app" href="https://wa.me/" target="_blank"><span class="icon" style="background:#20c96b;color:white">☎</span><span>WhatsApp</span></a>
+<a class="app" href="https://www.facebook.com" target="_blank"><span class="icon" style="background:#1877f2;color:white">f</span><span>Facebook</span></a>
+<a class="app" href="https://play.google.com" target="_blank"><span class="icon">▶</span><span>Play Store</span></a>
+<a class="app" href="https://www.google.com" target="_blank"><span class="icon">G</span><span>Google</span></a>
+<a class="app" href="https://www.netflix.com" target="_blank"><span class="icon" style="background:#171717;color:#ed1c24">N</span><span>Netflix</span></a>
+<a class="app" href="https://www.openstreetmap.org" target="_blank"><span class="icon">📍</span><span>Maps</span></a>
+</section>
+</main>
+<footer>BARAA MG • Prototype 1.0 — واجهة تجريبية للهاتف</footer>
+</div>
+<script>
+function tick(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString();}tick();setInterval(tick,15000);
+</script>
+</body></html>
