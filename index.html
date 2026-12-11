@@ -1,59 +1,203 @@
-<!doctype html>
-<html lang="ar">
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06182c">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071525">
 <title>BARAA MG</title>
 <style>
-:root{--cyan:#35d9ff;--glass:rgba(8,32,59,.68);--line:rgba(91,204,255,.55)}
-*{box-sizing:border-box} body{margin:0;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;background:#06182c}
-.wall{min-height:100vh;position:relative;overflow:hidden;background:
-linear-gradient(180deg,rgba(2,14,31,.22),rgba(2,14,31,.25) 42%,rgba(2,14,31,.72)),
-radial-gradient(ellipse at 50% 75%,#ff9a48 0,#8b4c61 22%,transparent 48%),
-linear-gradient(160deg,#102f50 0%,#17617a 48%,#071b32 75%,#020b18 100%)}
-.wall:before{content:"";position:absolute;inset:48% -10% -20%;background:linear-gradient(170deg,#18485b,#061b2b 55%,#020913);transform:rotate(-4deg);border-top:2px solid #ffb46a}
-header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ffffff20}
-.clock{font-size:clamp(22px,4vw,38px);font-weight:700}.brand{text-align:center;font-size:clamp(22px,4vw,42px);font-weight:900;letter-spacing:2px;text-shadow:0 0 18px #35d9ff}.brand span{color:#ff404b}.status{font-size:14px;color:#bfeaff}
-main{position:relative;padding:22px;max-width:1200px;margin:auto}
-.greeting{display:flex;justify-content:space-between;align-items:end;margin:4px 0 18px}.greeting h1{margin:0;font-size:clamp(22px,3vw,32px)}.greeting p{margin:4px 0;color:#b9d8ea}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tile{min-height:155px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 0 22px #159bd333;padding:18px;color:white;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:.18s}
-.tile:active,.app:active{transform:scale(.97)}.emoji{font-size:42px}.tile strong{font-size:clamp(17px,2.5vw,24px)}.tile small{color:#c5e6f4}
-.apps-title{display:flex;justify-content:space-between;align-items:center;margin:28px 2px 12px}.apps-title h2{margin:0;font-size:21px}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px}
-.app{border:1px solid #ffffff25;border-radius:18px;background:rgba(5,22,42,.72);color:white;text-decoration:none;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.18s}
-.icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;font-weight:800;background:linear-gradient(145deg,#eafaff,#8adfff);color:#06233c}
-.app span:last-child{font-size:13px}
-footer{position:relative;text-align:center;color:#a8c8da;padding:22px;font-size:12px}
-@media(max-width:650px){header{padding:14px}.status{display:none}main{padding:15px}.tiles{grid-template-columns:1fr}.tile{min-height:112px;flex-direction:row;align-items:center}.apps{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;background:#071525;color:white;font-family:Arial, sans-serif}
+.wall{
+min-height:100vh;
+background:
+linear-gradient(180deg,rgba(3,12,27,.25),rgba(3,12,27,.9)),
+radial-gradient(ellipse at 50% 65%,#d17b52 0%,#31566d 28%,transparent 65%),
+linear-gradient(145deg,#102d49,#071525 75%);
+padding-bottom:25px
+}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #ffffff22}
+.brand{font-size:27px;font-weight:bold;letter-spacing:2px}
+.brand span{color:#40dfff}
+.clock{font-size:30px;font-weight:bold}
+.date{font-size:12px;color:#b8d3e5}
+main{max-width:900px;margin:auto;padding:18px}
+.welcome{margin:15px 0 22px}
+.welcome h1{font-size:23px;margin:0 0 7px}
+.welcome p{color:#b7ccdc;margin:0;font-size:13px}
+.weather{display:flex;justify-content:space-between;align-items:center;margin:18px 0}
+.weather strong{font-size:19px}
+.weather small{color:#b9d1df}
+.panel{
+background:rgba(12,36,59,.75);
+border:1px solid #46c9ef55;
+border-radius:20px;
+padding:17px;
+margin-bottom:17px;
+box-shadow:0 8px 25px #0004;
+backdrop-filter:blur(10px)
+}
+.panel h2{font-size:17px;margin:0 0 15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#ffffff0c;border-radius:14px;padding:13px;text-align:center}
+.stat small{display:block;color:#a9c5d7;font-size:12px;margin-bottom:8px}
+.stat strong{font-size:21px;color:#4cddff}
+.note{font-size:11px;color:#a9c5d7;margin:12px 0 0;line-height:1.7}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{
+display:flex;align-items:center;justify-content:center;gap:9px;
+min-height:65px;border-radius:16px;
+background:linear-gradient(135deg,#153b59,#0a233b);
+border:1px solid #43c9ee66;
+color:white;text-decoration:none;font-size:15px;
+cursor:pointer
+}
+.action:active{transform:scale(.97)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.app{
+min-height:85px;background:#ffffff0d;border:1px solid #ffffff20;
+border-radius:15px;color:white;text-decoration:none;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:8px;font-size:13px
+}
+.app b{font-size:25px;color:#4cddff}
+.voice{
+width:76px;height:76px;border-radius:50%;border:2px solid #5be4ff;
+background:linear-gradient(145deg,#1c7898,#082b48);
+color:white;font-size:30px;display:block;margin:8px auto;
+box-shadow:0 0 25px #35d9ff55;cursor:pointer
+}
+.voice.listening{background:#a52d43;box-shadow:0 0 25px #ff536c}
+#voiceText{text-align:center;color:#c4e5f5;font-size:13px;min-height:22px}
+footer{text-align:center;color:#7895a9;font-size:11px;padding:15px}
+@media(min-width:650px){
+.stats{grid-template-columns:repeat(4,1fr)}
+.actions{grid-template-columns:repeat(4,1fr)}
+.apps{grid-template-columns:repeat(5,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="wall">
-<header><div class="clock" id="clock">--:--</div><div class="brand">BARAA <span>MG</span></div><div class="status">● اتصال الهاتف</div></header>
+<header>
+<div>
+<div class="clock" id="clock">--:--</div>
+<div class="date" id="date">BARAA MG</div>
+</div>
+<div class="brand">BARAA <span>MG</span></div>
+</header>
+
 <main>
-<div class="greeting"><div><h1>مرحبا بك في BARAA MG</h1><p>قيادتك، تطبيقاتك، وموسيقاك في مكان واحد</p></div><div class="status" id="date"></div></div>
-<section class="tiles">
-<a class="tile" href="https://www.google.com/maps" target="_blank"><span class="emoji">🧭</span><span><strong>الملاحة</strong><br><small>Maps & GPS</small></span></a>
-<a class="tile" href="https://music.youtube.com" target="_blank"><span class="emoji">🎵</span><span><strong>الموسيقى</strong><br><small>Music</small></span></a>
-<a class="tile" href="#apps"><span class="emoji">▦</span><span><strong>كل التطبيقات</strong><br><small>Mes applications</small></span></a>
+<section class="welcome">
+<h1>مرحباً بك في سيارتك</h1>
+<p>قيادة ذكية • راحة • تكنولوجيا</p>
 </section>
-<div class="apps-title" id="apps"><h2>تطبيقاتي</h2><span class="status">اختصارات سريعة</span></div>
-<section class="apps">
-<a class="app" href="https://www.youtube.com" target="_blank"><span class="icon">▶</span><span>YouTube</span></a>
-<a class="app" href="https://www.yacine-tv.app" target="_blank"><span class="icon" style="background:#d92332;color:white">Y</span><span>Yacine TV</span></a>
-<a class="app" href="https://www.google.com/chrome/" target="_blank"><span class="icon">🌐</span><span>Chrome</span></a>
-<a class="app" href="https://wa.me/" target="_blank"><span class="icon" style="background:#20c96b;color:white">☎</span><span>WhatsApp</span></a>
-<a class="app" href="https://www.facebook.com" target="_blank"><span class="icon" style="background:#1877f2;color:white">f</span><span>Facebook</span></a>
-<a class="app" href="https://play.google.com" target="_blank"><span class="icon">▶</span><span>Play Store</span></a>
-<a class="app" href="https://www.google.com" target="_blank"><span class="icon">G</span><span>Google</span></a>
-<a class="app" href="https://www.netflix.com" target="_blank"><span class="icon" style="background:#171717;color:#ed1c24">N</span><span>Netflix</span></a>
-<a class="app" href="https://www.openstreetmap.org" target="_blank"><span class="icon">📍</span><span>Maps</span></a>
+
+<div class="weather">
+<div>
+<strong>🌤️ <span id="temp">--°</span></strong>
+<div><small id="weatherText">الطقس غير متصل</small></div>
+</div>
+<div class="date">MG5 • 1.5 MANUAL</div>
+</div>
+
+<section class="panel">
+<h2>🚘 معلومات المحرك</h2>
+<div class="stats">
+<div class="stat"><small>دوران المحرك RPM</small><strong>--</strong></div>
+<div class="stat"><small>حرارة المحرك</small><strong>--°</strong></div>
+<div class="stat"><small>جهد البطارية</small><strong>-- V</strong></div>
+<div class="stat"><small>سرعة السيارة</small><strong>-- km/h</strong></div>
+</div>
+<p class="note">حالة الاتصال: غير متصل بجهاز OBD2. ستظهر البيانات الحقيقية بعد إضافة جهاز متوافق وربطه بالتطبيق.</p>
+</section>
+
+<section class="panel">
+<h2>🎙️ المساعد الذكي</h2>
+<button class="voice" id="voiceBtn" onclick="startVoice()">🎤</button>
+<div id="voiceText">اضغط على الميكروفون وتحدث</div>
+<p class="note">جرّب: افتح يوتيوب، افتح الخرائط، غيّر الخلفية، اعرض التطبيقات.</p>
+</section>
+
+<section class="panel">
+<h2>✨ الوصول السريع</h2>
+<div class="actions">
+<a class="action" href="https://maps.google.com" target="_blank">🧭 الملاحة</a>
+<a class="action" href="https://music.youtube.com" target="_blank">🎵 الموسيقى</a>
+<a class="action" href="#apps">▦ التطبيقات</a>
+<a class="action" href="https://www.google.com" target="_blank">🔎 البحث</a>
+</div>
+</section>
+
+<section class="panel" id="apps">
+<h2>📱 تطبيقاتي</h2>
+<div class="apps">
+<a class="app" href="https://youtube.com" target="_blank"><b>▶</b>YouTube</a>
+<a class="app" href="https://www.yacine-tv.app" target="_blank"><b>Y</b>Yacine TV</a>
+<a class="app" href="https://maps.google.com" target="_blank"><b>📍</b>Maps</a>
+<a class="app" href="https://music.youtube.com" target="_blank"><b>♫</b>Music</a>
+<a class="app" href="https://www.google.com/chrome/" target="_blank"><b>🌐</b>Chrome</a>
+<a class="app" href="https://wa.me/" target="_blank"><b>☎</b>WhatsApp</a>
+<a class="app" href="https://facebook.com" target="_blank"><b>f</b>Facebook</a>
+<a class="app" href="https://play.google.com" target="_blank"><b>▶</b>Play Store</a>
+<a class="app" href="https://netflix.com" target="_blank"><b>N</b>Netflix</a>
+</div>
 </section>
 </main>
-<footer>BARAA MG • Prototype 1.0 — واجهة تجريبية للهاتف</footer>
+<footer>BARAA MG 2.0 • Made for MG5</footer>
 </div>
+
 <script>
-function tick(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString();}tick();setInterval(tick,15000);
+function updateClock(){
+const d=new Date();
+document.getElementById("clock").textContent=
+d.toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit"});
+document.getElementById("date").textContent=
+d.toLocaleDateString("ar-DZ",{weekday:"long",day:"numeric",month:"long"});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+let bg=0;
+function changeBackground(){
+const backgrounds=[
+"radial-gradient(ellipse at 50% 65%,#d17b52,#31566d 35%,#071525 75%)",
+"radial-gradient(ellipse at 20% 40%,#245e87,#071525 70%)",
+"radial-gradient(ellipse at 80% 50%,#665080,#071525 70%)"
+];
+bg=(bg+1)%backgrounds.length;
+document.querySelector(".wall").style.background=
+"linear-gradient(180deg,rgba(3,12,27,.3),rgba(3,12,27,.8)),"+backgrounds[bg];
+}
+
+function startVoice(){
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+const text=document.getElementById("voiceText");
+const btn=document.getElementById("voiceBtn");
+if(!Speech){
+text.textContent="المتصفح لا يدعم التعرف الصوتي. جرّب Chrome.";
+return;
+}
+const recognition=new Speech();
+recognition.lang="ar-DZ";
+recognition.interimResults=false;
+btn.classList.add("listening");
+text.textContent="أستمع إليك الآن...";
+recognition.onresult=function(event){
+const command=event.results[0][0].transcript.toLowerCase();
+text.textContent="سمعت: "+command;
+if(command.includes("يوتيوب"))location.href="https://youtube.com";
+else if(command.includes("خرائط")||command.includes("الملاحة"))location.href="https://maps.google.com";
+else if(command.includes("موسيقى"))location.href="https://music.youtube.com";
+else if(command.includes("تطبيقات"))document.getElementById("apps").scrollIntoView({behavior:"smooth"});
+else if(command.includes("خلفية"))changeBackground();
+else text.textContent="لم أفهم الأمر، حاول مرة أخرى.";
+};
+recognition.onerror=function(){text.textContent="لم أتمكن من سماعك. تحقق من إذن الميكروفون والإنترنت.";};
+recognition.onend=function(){btn.classList.remove("listening");};
+recognition.start();
+}
 </script>
-</body></html>
+</body>
+</html>
